@@ -1,0 +1,31 @@
+services:
+  ros:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    user: "user:user"
+    volumes:
+      - .:/workspace:cached
+      - ./.gz:/home/user/.gz:rw
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw 
+      - /dev/dri:/dev/dri 
+      - /dev/nvidia0:/dev/nvidia0 
+      - /dev/nvidiactl:/dev/nvidiactl 
+      - /dev/nvidia-modeset:/dev/nvidia-modeset 
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+    hostname: ros
+    extra_hosts:
+      - "ros:127.0.0.1"
+    network_mode: host
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - GZ_TRANSPORT_IP=ros
+      - GZ_DISCOVERY_SERVER=gazebo
+      - GZ_PARTITION=my_simulation

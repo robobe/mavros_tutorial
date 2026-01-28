@@ -1,0 +1,25 @@
+{
+    "name": "mavros_ws",
+    "dockerComposeFile": "../docker-compose.yaml",
+    "service": "ros",
+    "shutdownAction": "stopCompose",
+    "workspaceFolder": "/workspace",
+    "customizations": {
+      "vscode": {
+        "extensions": [
+            "ms-python.python",
+            "ms-vscode.cpptools",
+            "ms-vscode.cmake-tools",
+            "redhat.vscode-xml",
+            "redhat.vscode-yaml",
+            "albert.tabout",
+            "actboy168.tasks",
+            "streetsidesoftware.code-spell-checker",
+            "dlech.chmod",
+            "smilerobotics.urdf",
+            "openai.chatgpt"
+        ],
+        "settings": {}
+      }
+    }
+  }

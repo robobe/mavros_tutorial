@@ -1,0 +1,6 @@
+.gz/
+build
+log
+install
+terrain
+eeprom.bin
